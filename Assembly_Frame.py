@@ -63,52 +63,52 @@ def LocalStiffnessAssemblyFrame(beam):
     # for guidance
      local_stiffness = np.zeros([6,6])
     
-    A = beam.A
-    E = beam.E
-    L = beam.Length()
-    I = beam.I
+     A = beam.A
+     E = beam.E
+     L = beam.Length()
+     I = beam.I
     
-    [lambdax, lambday] = beam.LambdaTerms()
+     [lambdax, lambday] = beam.LambdaTerms()
     
-    local_stiffness[0,0] = (A*E/L * lambdax**2) + (12*E*I/L**3 * lambday**2)
-    local_stiffness[0,1] = (A*E/L - 12*E*I/L**3)*lambdax*lambday
-    local_stiffness[0,2] = (-6*E*I/L**2)*lambday
-    local_stiffness[0,3] = -((A*E/L * lambdax**2) + (12*E*I/L**3 * lambday**2))
-    local_stiffness[0,4] = -(A*E/L - 12*E*I/L**3)*(lambdax*lambday)
-    local_stiffness[0,5] = -(6*E*I/L**2)*lambday
-    local_stiffness[1,0] = local_stiffness[0,1]
-    local_stiffness[1,1] = (A*E/L * lambday**2) + (12*E*I/L**3 * lambdax**2)
-    local_stiffness[1,2] = (6*E*I/L**2)*lambdax
-    local_stiffness[1,3] = local_stiffness[0,4]
-    local_stiffness[1,4] = -local_stiffness[1,1]
-    local_stiffness[1,5] = local_stiffness[1,2]
-    local_stiffness[2,0] = local_stiffness[0,5]
-    local_stiffness[2,1] = local_stiffness[1,2]
-    local_stiffness[2,2] = 4*E*I/L
-    local_stiffness[2,3] = -local_stiffness[0,2]
-    local_stiffness[2,4] = -local_stiffness[2,1]
-    local_stiffness[2,5] = 2*E*I/L
-    local_stiffness[3,0] = -local_stiffness[0,0]
-    local_stiffness[3,1] = local_stiffness[0,1]
-    local_stiffness[3,2] = -local_stiffness[0,2]
-    local_stiffness[3,3] = -local_stiffness[0,3]
-    local_stiffness[3,4] = -local_stiffness[0,4]
-    local_stiffness[3,5] = -local_stiffness[0,5]
-    local_stiffness[4,0] = -local_stiffness[1,0]
-    local_stiffness[4,1] = -local_stiffness[1,1]
-    local_stiffness[4,2] = -local_stiffness[1,2]
-    local_stiffness[4,3] = -local_stiffness[1,3]
-    local_stiffness[4,4] = -local_stiffness[1,4]
-    local_stiffness[4,5] = -local_stiffness[1,5]
-    local_stiffness[5,0] = local_stiffness[2,0]
-    local_stiffness[5,1] = local_stiffness[2,1]
-    local_stiffness[5,2] = local_stiffness[2,5]
-    local_stiffness[5,3] = local_stiffness[2,3]
-    local_stiffness[5,4] = local_stiffness[2,4]
-    local_stiffness[5,5] = local_stiffness[2,2]
+     local_stiffness[0,0] = (A*E/L * lambdax**2) + (12*E*I/L**3 * lambday**2)
+     local_stiffness[0,1] = (A*E/L - 12*E*I/L**3)*lambdax*lambday
+     local_stiffness[0,2] = (-6*E*I/L**2)*lambday
+     local_stiffness[0,3] = -((A*E/L * lambdax**2) + (12*E*I/L**3 * lambday**2))
+     local_stiffness[0,4] = -(A*E/L - 12*E*I/L**3)*(lambdax*lambday)
+     local_stiffness[0,5] = -(6*E*I/L**2)*lambday
+     local_stiffness[1,0] = local_stiffness[0,1]
+     local_stiffness[1,1] = (A*E/L * lambday**2) + (12*E*I/L**3 * lambdax**2)
+     local_stiffness[1,2] = (6*E*I/L**2)*lambdax
+     local_stiffness[1,3] = local_stiffness[0,4]
+     local_stiffness[1,4] = -local_stiffness[1,1]
+     local_stiffness[1,5] = local_stiffness[1,2]
+     local_stiffness[2,0] = local_stiffness[0,5]
+     local_stiffness[2,1] = local_stiffness[1,2]
+     local_stiffness[2,2] = 4*E*I/L
+     local_stiffness[2,3] = -local_stiffness[0,2]
+     local_stiffness[2,4] = -local_stiffness[2,1]
+     local_stiffness[2,5] = 2*E*I/L
+     local_stiffness[3,0] = -local_stiffness[0,0]
+     local_stiffness[3,1] = local_stiffness[0,1]
+     local_stiffness[3,2] = -local_stiffness[0,2]
+     local_stiffness[3,3] = -local_stiffness[0,3]
+     local_stiffness[3,4] = -local_stiffness[0,4]
+     local_stiffness[3,5] = -local_stiffness[0,5]
+     local_stiffness[4,0] = -local_stiffness[1,0]
+     local_stiffness[4,1] = -local_stiffness[1,1]
+     local_stiffness[4,2] = -local_stiffness[1,2]
+     local_stiffness[4,3] = -local_stiffness[1,3]
+     local_stiffness[4,4] = -local_stiffness[1,4]
+     local_stiffness[4,5] = -local_stiffness[1,5]
+     local_stiffness[5,0] = local_stiffness[2,0]
+     local_stiffness[5,1] = local_stiffness[2,1]
+     local_stiffness[5,2] = local_stiffness[2,5]
+     local_stiffness[5,3] = local_stiffness[2,3]
+     local_stiffness[5,4] = local_stiffness[2,4]
+     local_stiffness[5,5] = local_stiffness[2,2]
     
     
-    return local_stiffness
+     return local_stiffness
 
 # transform from local stiffness indices to global stiffness indices
 def LocalToGlobalIndexing(bar):
