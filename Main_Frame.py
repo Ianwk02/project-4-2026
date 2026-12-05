@@ -62,4 +62,4 @@ def PlaneFrameStiffness( input_geometry):
         bar.Print()
 
 # Run the plane truss function 
-PlaneFrameStiffness('Example_16_18_Intermediate_Loading.csv')
+PlaneFrameStiffness('J:\CE_321_F26_Central_Pillar_No_Wind.csv')
